@@ -4,7 +4,13 @@
   const LIVE_CHALLENGE_PATH = /^\/(?:api\/)?live-challenge\/([^/?#]+)(?:\/[^?#]*)?\/?$/;
   const PARTY_LOBBY_PATH = /^\/party\/lobby\/[^/?#]+\/?$/;
   const TRAINER_POLL_QUERY = "omtTrainerPoll";
+  // GeoGuessr's party/Live Challenge result screen moved to hashed CSS-module class
+  // names in Dec 2026 (the map is "_map_m98mh_3", the correct-location pin
+  // "_mapPin_bio2m_1 _roundPin_m98mh_41"), which none of the older
+  // "result-map_*" selectors match. Match the stable part of those names.
   const RESULT_SELECTORS = Object.freeze([
+    '[class*="_roundPin_"]',
+    '[class*="_correctLocation_"]',
     '[class*="result-map_roundPin"]',
     '[class*="result-map_round-pin"]',
     '[class*="result-map_correctLocation"]',

@@ -107,6 +107,18 @@ for (const selector of adapter.RESULT_SELECTORS) {
   }), true, `${selector} mounts a post-round result`);
 }
 assert.equal(adapter.resultMounted({ querySelector() { return null; } }), false);
+{
+  // Real Dec 2026 party result pin: hashed CSS-module classes, 32x32.
+  const pin = { className: "_mapPin_bio2m_1 _roundPin_m98mh_41", isConnected: true,
+    getBoundingClientRect: () => ({ width: 32, height: 32 }), getClientRects: () => [{}] };
+  const doc = { querySelectorAll(query) {
+    return query.split(",").some((sel) => {
+      const m = sel.match(/^\[class\*="([^"]+)"\]$/);
+      return m && pin.className.includes(m[1]);
+    }) ? [pin] : [];
+  } };
+  assert.equal(adapter.resultMounted(doc), true, "hashed _roundPin_ class marks the result screen");
+}
 assert.equal(adapter.resultMounted({
   querySelectorAll() {
     return [{ isConnected: true, getBoundingClientRect: () => ({ width: 0, height: 0 }), getClientRects: () => [] }];
